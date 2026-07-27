@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://qbir5xrgnerl"]
+
+[ext_resource type="PackedScene" uid="uid://b55rjlrmwj3kn" path="res://assets/3d/actor/motion-dummy-male-643082.fbx" id="1_8f3xj"]
+
+[node name="Node3D" type="Node3D" unique_id=519231771]
+
+[node name="actor" parent="." unique_id=1349351478 instance=ExtResource("1_8f3xj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09463787, 0, -0.4397533)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=735739295]
+transform = Transform3D(0.97847056, -0.017921805, 0.20560674, 0, 0.9962226, 0.08683619, -0.20638634, -0.08496666, 0.97477454, 0.69027615, 1.6480091, 1.7151384)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1937272398]
+transform = Transform3D(1, 0, 0, 0, 0.9600339, 0.2798838, 0, -0.2798838, 0.9600339, 0, 1.322134, 0.88735294)

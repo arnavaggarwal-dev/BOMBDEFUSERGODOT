@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://tms03qk5vlte"]
+
+[ext_resource type="PackedScene" uid="uid://5jgya508mgx8" path="res://assets/game_over/actor/actor.tscn" id="1_y26ei"]
+[ext_resource type="Script" uid="uid://yfknbwnmdhb5" path="res://game_over.gd" id="2_gover"]
+
+[sub_resource type="Environment" id="Environment_yxx3c"]
+glow_enabled = true
+glow_intensity = 1.75
+
+[node name="GameOver" type="Node3D" unique_id=915878942]
+script = ExtResource("2_gover")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=84907480]
+transform = Transform3D(1, 0, 0, 0, 0.93365467, 0.35817456, 0, -0.35817456, 0.93365467, 0, 1.1884036, 7.4857206)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=409305487]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=244403278]
+environment = SubResource("Environment_yxx3c")
+
+[node name="actor" parent="." unique_id=556012731 instance=ExtResource("1_y26ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1406219, 1.1920929e-07, -0.57988787)

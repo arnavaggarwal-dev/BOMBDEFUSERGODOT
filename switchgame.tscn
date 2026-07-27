@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://bbxbv8ccbwd6k"]
+
+[ext_resource type="ArrayMesh" uid="uid://b84rcytsnwenc" path="res://assets/3d/Switch bomb/tinker.obj" id="1_d51xo"]
+[ext_resource type="Script" uid="uid://flpk3j8pr7m0" path="res://switch_toggle.gd" id="1_nafoq"]
+[ext_resource type="Script" uid="uid://8bijuov0c6sj" path="res://switch_sequence_game.gd" id="3_q6w8f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rvsad"]
+albedo_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_h5w1j"]
+material = SubResource("StandardMaterial3D_rvsad")
+radius = 20.0
+height = 60.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h5w1j"]
+radius = 15.0
+height = 105.82568
+
+[node name="switchgame" type="Node3D" unique_id=950112707]
+
+[node name="Switch1" type="Node3D" parent="." unique_id=1150107819 node_paths=PackedStringArray("lever_pivot", "led_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -242.84511, 0, 0)
+script = ExtResource("1_nafoq")
+lever_pivot = NodePath("HingeArm")
+led_mesh = NodePath("LED")
+led_off_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[node name="LED" type="MeshInstance3D" parent="Switch1" unique_id=1536535991]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3179741, 54.302467, 3.9153862)
+mesh = SubResource("CapsuleMesh_h5w1j")
+
+[node name="HingeArm" type="Node3D" parent="Switch1" unique_id=295147818]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch1/HingeArm" unique_id=1772628780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.063, 581.94, 8)
+mesh = ExtResource("1_d51xo")
+
+[node name="SwitchArea" type="Area3D" parent="Switch1/HingeArm" unique_id=315076111]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch1/HingeArm/SwitchArea" unique_id=1133609652]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 17.416, 44.881)
+shape = SubResource("CapsuleShape3D_h5w1j")
+
+[node name="Switch2" type="Node3D" parent="." unique_id=862418150 node_paths=PackedStringArray("lever_pivot", "led_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -187.845, 0, 0)
+script = ExtResource("1_nafoq")
+lever_pivot = NodePath("HingeArm")
+led_mesh = NodePath("LED")
+led_off_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[node name="LED" type="MeshInstance3D" parent="Switch2" unique_id=207820516]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3179741, 54.302467, 3.9153862)
+mesh = SubResource("CapsuleMesh_h5w1j")
+
+[node name="HingeArm" type="Node3D" parent="Switch2" unique_id=1733970370]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch2/HingeArm" unique_id=1048507846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.063, 581.94, 8)
+mesh = ExtResource("1_d51xo")
+
+[node name="SwitchArea" type="Area3D" parent="Switch2/HingeArm" unique_id=227170146]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch2/HingeArm/SwitchArea" unique_id=866797437]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 17.416, 44.881)
+shape = SubResource("CapsuleShape3D_h5w1j")
+
+[node name="Switch3" type="Node3D" parent="." unique_id=2117502949 node_paths=PackedStringArray("lever_pivot", "led_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -132.845, 0, 0)
+script = ExtResource("1_nafoq")
+lever_pivot = NodePath("HingeArm")
+led_mesh = NodePath("LED")
+led_off_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[node name="LED" type="MeshInstance3D" parent="Switch3" unique_id=850719638]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3179741, 54.302467, 3.9153862)
+mesh = SubResource("CapsuleMesh_h5w1j")
+
+[node name="HingeArm" type="Node3D" parent="Switch3" unique_id=1695896774]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch3/HingeArm" unique_id=232318570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.063, 581.94, 8)
+mesh = ExtResource("1_d51xo")
+
+[node name="SwitchArea" type="Area3D" parent="Switch3/HingeArm" unique_id=1913866288]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch3/HingeArm/SwitchArea" unique_id=1966911379]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 17.416, 44.881)
+shape = SubResource("CapsuleShape3D_h5w1j")
+
+[node name="Switch4" type="Node3D" parent="." unique_id=719932880 node_paths=PackedStringArray("lever_pivot", "led_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.845, 0, 0)
+script = ExtResource("1_nafoq")
+lever_pivot = NodePath("HingeArm")
+led_mesh = NodePath("LED")
+led_off_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[node name="LED" type="MeshInstance3D" parent="Switch4" unique_id=2056302925]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3179741, 54.302467, 3.9153862)
+mesh = SubResource("CapsuleMesh_h5w1j")
+
+[node name="HingeArm" type="Node3D" parent="Switch4" unique_id=1873632847]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch4/HingeArm" unique_id=1407252517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.063, 581.94, 8)
+mesh = ExtResource("1_d51xo")
+
+[node name="SwitchArea" type="Area3D" parent="Switch4/HingeArm" unique_id=1505453838]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch4/HingeArm/SwitchArea" unique_id=850584829]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 17.416, 44.881)
+shape = SubResource("CapsuleShape3D_h5w1j")
+
+[node name="Switch5" type="Node3D" parent="." unique_id=2040303957 node_paths=PackedStringArray("lever_pivot", "led_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.845, 0, 0)
+script = ExtResource("1_nafoq")
+lever_pivot = NodePath("HingeArm")
+led_mesh = NodePath("LED")
+led_off_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[node name="LED" type="MeshInstance3D" parent="Switch5" unique_id=299349770]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3179741, 54.302467, 3.9153862)
+mesh = SubResource("CapsuleMesh_h5w1j")
+
+[node name="HingeArm" type="Node3D" parent="Switch5" unique_id=1964006840]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch5/HingeArm" unique_id=258300983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.063, 581.94, 8)
+mesh = ExtResource("1_d51xo")
+
+[node name="SwitchArea" type="Area3D" parent="Switch5/HingeArm" unique_id=666548323]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch5/HingeArm/SwitchArea" unique_id=1165876290]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 17.416, 44.881)
+shape = SubResource("CapsuleShape3D_h5w1j")
+
+[node name="Switch6" type="Node3D" parent="." unique_id=264742625 node_paths=PackedStringArray("lever_pivot", "led_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.155, 0, 0)
+script = ExtResource("1_nafoq")
+lever_pivot = NodePath("HingeArm")
+led_mesh = NodePath("LED")
+led_off_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[node name="LED" type="MeshInstance3D" parent="Switch6" unique_id=1716485365]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3179741, 54.302467, 3.9153862)
+mesh = SubResource("CapsuleMesh_h5w1j")
+
+[node name="HingeArm" type="Node3D" parent="Switch6" unique_id=962898261]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch6/HingeArm" unique_id=1113233013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.063, 581.94, 8)
+mesh = ExtResource("1_d51xo")
+
+[node name="SwitchArea" type="Area3D" parent="Switch6/HingeArm" unique_id=804434279]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch6/HingeArm/SwitchArea" unique_id=537044433]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 17.416, 44.881)
+shape = SubResource("CapsuleShape3D_h5w1j")
+
+[node name="Switch7" type="Node3D" parent="." unique_id=1103811947 node_paths=PackedStringArray("lever_pivot", "led_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.155, 0, 0)
+script = ExtResource("1_nafoq")
+lever_pivot = NodePath("HingeArm")
+led_mesh = NodePath("LED")
+led_off_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[node name="LED" type="MeshInstance3D" parent="Switch7" unique_id=405981478]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3179741, 54.302467, 3.9153862)
+mesh = SubResource("CapsuleMesh_h5w1j")
+
+[node name="HingeArm" type="Node3D" parent="Switch7" unique_id=246757471]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch7/HingeArm" unique_id=1637557435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.063, 581.94, 8)
+mesh = ExtResource("1_d51xo")
+
+[node name="SwitchArea" type="Area3D" parent="Switch7/HingeArm" unique_id=1001768510]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch7/HingeArm/SwitchArea" unique_id=1965027961]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 17.416, 44.881)
+shape = SubResource("CapsuleShape3D_h5w1j")
+
+[node name="Switch8" type="Node3D" parent="." unique_id=1548635450 node_paths=PackedStringArray("lever_pivot", "led_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.155, 0, 0)
+script = ExtResource("1_nafoq")
+lever_pivot = NodePath("HingeArm")
+led_mesh = NodePath("LED")
+led_off_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[node name="LED" type="MeshInstance3D" parent="Switch8" unique_id=569648483]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3179741, 54.302467, 3.9153862)
+mesh = SubResource("CapsuleMesh_h5w1j")
+
+[node name="HingeArm" type="Node3D" parent="Switch8" unique_id=1642680020]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch8/HingeArm" unique_id=1978813405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.063, 581.94, 8)
+mesh = ExtResource("1_d51xo")
+
+[node name="SwitchArea" type="Area3D" parent="Switch8/HingeArm" unique_id=507857853]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch8/HingeArm/SwitchArea" unique_id=199082480]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 17.416, 44.881)
+shape = SubResource("CapsuleShape3D_h5w1j")
+
+[node name="Switch9" type="Node3D" parent="." unique_id=299568168 node_paths=PackedStringArray("lever_pivot", "led_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197.155, 0, 0)
+script = ExtResource("1_nafoq")
+lever_pivot = NodePath("HingeArm")
+led_mesh = NodePath("LED")
+led_off_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[node name="LED" type="MeshInstance3D" parent="Switch9" unique_id=149415106]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3179741, 54.302467, 3.9153862)
+mesh = SubResource("CapsuleMesh_h5w1j")
+
+[node name="HingeArm" type="Node3D" parent="Switch9" unique_id=1743477609]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch9/HingeArm" unique_id=258465141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.063, 581.94, 8)
+mesh = ExtResource("1_d51xo")
+
+[node name="SwitchArea" type="Area3D" parent="Switch9/HingeArm" unique_id=1268554009]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch9/HingeArm/SwitchArea" unique_id=1421386347]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 17.416, 44.881)
+shape = SubResource("CapsuleShape3D_h5w1j")
+
+[node name="Switch10" type="Node3D" parent="." unique_id=571439589 node_paths=PackedStringArray("lever_pivot", "led_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252.155, 0, 0)
+script = ExtResource("1_nafoq")
+lever_pivot = NodePath("HingeArm")
+led_mesh = NodePath("LED")
+led_off_color = Color(0.019607844, 0.33333334, 0, 1)
+
+[node name="LED" type="MeshInstance3D" parent="Switch10" unique_id=1416019229]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3179741, 54.302467, 3.9153862)
+mesh = SubResource("CapsuleMesh_h5w1j")
+
+[node name="HingeArm" type="Node3D" parent="Switch10" unique_id=1257119593]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch10/HingeArm" unique_id=1092904280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.063, 581.94, 8)
+mesh = ExtResource("1_d51xo")
+
+[node name="SwitchArea" type="Area3D" parent="Switch10/HingeArm" unique_id=1119469893]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch10/HingeArm/SwitchArea" unique_id=1213404352]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 17.416, 44.881)
+shape = SubResource("CapsuleShape3D_h5w1j")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1213844869]
+transform = Transform3D(1, 0, 0, 0, 0.9461355, 0.32377088, 0, -0.32377088, 0.9461355, 0, 112.66562, 304.45917)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=409789418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 93.9011, 0)
+
+[node name="SwitchGame" type="Node3D" parent="." unique_id=1714711246 node_paths=PackedStringArray("switches")]
+script = ExtResource("3_q6w8f")
+switches = [NodePath("../Switch1"), NodePath("../Switch2"), NodePath("../Switch3"), NodePath("../Switch4"), NodePath("../Switch5"), NodePath("../Switch6"), NodePath("../Switch7"), NodePath("../Switch8"), NodePath("../Switch9"), NodePath("../Switch10")]
+input_time_limit = 500.0
+target_flip_min_delay = 1.0
+target_flip_max_delay = 2.0

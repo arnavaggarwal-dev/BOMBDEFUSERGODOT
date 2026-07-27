@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://c26vudd65qqlh"]
+
+[ext_resource type="FontFile" uid="uid://d0toc7t6401pm" path="res://assets/fontbomb/TickingTimebombBB_ital.ttf" id="1_0sp1t"]
+[ext_resource type="Script" uid="uid://barn0vfvkd1qm" path="res://keypad_minigame.gd" id="1_w41gr"]
+[ext_resource type="FontFile" uid="uid://dqo8sxd2vhkpq" path="res://assets/fontbomb/TickingTimebombBB.ttf" id="3_8rcbr"]
+
+[node name="KeypadUI" type="Control" unique_id=2018205227 node_paths=PackedStringArray("code_display", "digit_grid", "backspace_button", "clear_button")]
+layout_mode = 3
+anchors_preset = 0
+scale = Vector2(4.76, 3)
+script = ExtResource("1_w41gr")
+code_display = NodePath("CodeDisplay")
+digit_grid = NodePath("CodeDisplay/Digits")
+backspace_button = NodePath("Backspace")
+clear_button = NodePath("Clear")
+
+[node name="CodeDisplay" type="Label" parent="." unique_id=1007935044]
+layout_mode = 0
+offset_right = 74.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.7882353, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_0sp1t")
+theme_override_font_sizes/font_size = 48
+text = "1234"
+
+[node name="Digits" type="GridContainer" parent="CodeDisplay" unique_id=1686450823]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 56.0
+offset_right = 68.0
+offset_bottom = 183.0
+columns = 3
+
+[node name="Button" type="Button" parent="CodeDisplay/Digits" unique_id=2069477810]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "0"
+
+[node name="Button2" type="Button" parent="CodeDisplay/Digits" unique_id=1074334712]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "1"
+
+[node name="Button3" type="Button" parent="CodeDisplay/Digits" unique_id=1756115905]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "2"
+
+[node name="Button4" type="Button" parent="CodeDisplay/Digits" unique_id=321959244]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "3"
+
+[node name="Button5" type="Button" parent="CodeDisplay/Digits" unique_id=123273290]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "4"
+
+[node name="Button6" type="Button" parent="CodeDisplay/Digits" unique_id=2026113678]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "5"
+
+[node name="Button7" type="Button" parent="CodeDisplay/Digits" unique_id=1229192388]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "6"
+
+[node name="Button8" type="Button" parent="CodeDisplay/Digits" unique_id=1892854210]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "7"
+
+[node name="Button9" type="Button" parent="CodeDisplay/Digits" unique_id=2109930632]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "8"
+
+[node name="Button10" type="Button" parent="CodeDisplay/Digits" unique_id=2126682448]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "9"
+
+[node name="Backspace" type="Button" parent="." unique_id=1359531248]
+layout_mode = 0
+offset_left = 32.5
+offset_top = 139.0
+offset_right = 48.5
+offset_bottom = 173.21053
+scale = Vector2(0.99999994, 0.76)
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "<"
+
+[node name="Clear" type="Button" parent="." unique_id=1649217341]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 139.0
+offset_right = 75.0
+offset_bottom = 170.0
+scale = Vector2(0.67999935, 0.8000012)
+theme_override_colors/font_color = Color(0.20300001, 0.35, 0.26915002, 1)
+theme_override_fonts/font = ExtResource("3_8rcbr")
+text = "⌀"

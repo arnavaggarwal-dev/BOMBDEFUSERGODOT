@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://byow4gebyq68e"]
+
+[ext_resource type="Script" uid="uid://dgfmfcw4odic0" path="res://Main.gd" id="1_cwqeq"]
+[ext_resource type="ArrayMesh" uid="uid://ci7v00pgbyieo" path="res://assets/3d/bomb/tinker.obj" id="1_gxo8o"]
+[ext_resource type="FontFile" uid="uid://dqo8sxd2vhkpq" path="res://assets/fontbomb/TickingTimebombBB.ttf" id="2_170dk"]
+[ext_resource type="Script" uid="uid://c6ucg0yts5to8" path="res://label_3d.gd" id="3_cwqeq"]
+[ext_resource type="Script" uid="uid://f078w7lst34b" path="res://lerp_camera.gd" id="5_2qvp8"]
+[ext_resource type="ArrayMesh" uid="uid://c1m55d1kb1thj" path="res://assets/3d/plug/plug.obj" id="5_3ipfy"]
+[ext_resource type="Script" uid="uid://cxc0fb66gvv0m" path="res://draggable_plug.gd" id="5_g0d6c"]
+[ext_resource type="Script" uid="uid://c6y6h3lh6xonu" path="res://plug_socket.gd" id="7_f5i44"]
+[ext_resource type="Script" uid="uid://rlldn3avmif4" path="res://verlet_cable.gd" id="8_n0g3p"]
+[ext_resource type="PackedScene" uid="uid://c26vudd65qqlh" path="res://keypad.tscn" id="10_8hd61"]
+[ext_resource type="Script" uid="uid://ceri8ibuym7n3" path="res://viewport_3d_input.gd" id="11_hbe7s"]
+[ext_resource type="Script" uid="uid://c12vvaybh24ij" path="res://glass_cover.gd" id="12_ebfx1"]
+[ext_resource type="ArrayMesh" uid="uid://c7wmjbva3rw55" path="res://assets/3d/KeypadCover/tinker.obj" id="12_g1ltr"]
+[ext_resource type="PackedScene" uid="uid://bbxbv8ccbwd6k" path="res://switchgame.tscn" id="14_bsue6"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_h5w1j"]
+inner_radius = 4.367
+outer_radius = 6.086
+rings = 12
+ring_segments = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g0d6c"]
+size = Vector3(2.8688164, 2.7112417, 1.3942871)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h5w1j"]
+size = Vector3(2.8872986, 2.561615, 3.6862793)
+
+[sub_resource type="QuadMesh" id="QuadMesh_h5w1j"]
+resource_local_to_scene = true
+size = Vector2(4, 6)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_bx1ow"]
+viewport_path = NodePath("KeypadViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w41gr"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_bx1ow")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rvsad"]
+size = Vector3(4, 6, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebfx1"]
+transparency = 1
+albedo_color = Color(0.4558, 0.80610675, 0.86, 0.3137255)
+metallic = 1.0
+refraction_scale = 0.01
+
+[node name="Main" type="Node3D" unique_id=595995900]
+script = ExtResource("1_cwqeq")
+
+[node name="Bomb" type="MeshInstance3D" parent="." unique_id=106419895]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 13.433434, 0, 0)
+mesh = ExtResource("1_gxo8o")
+
+[node name="TimerRing" type="Node3D" parent="Bomb" unique_id=1958658887]
+
+[node name="RingFill" type="MeshInstance3D" parent="Bomb/TimerRing" unique_id=1497527024]
+transform = Transform3D(0.8, 0, 0, 0, -2.1855694e-08, -0.3, 0, 0.5, -1.3113417e-08, -13.716322, 15.743388, 9.030666)
+mesh = SubResource("TorusMesh_h5w1j")
+
+[node name="Label3D" type="Label3D" parent="Bomb/TimerRing/RingFill" unique_id=442636216]
+transform = Transform3D(-1, 8.742278e-08, 0, -1.0425061e-15, -1.1924881e-08, 1, 8.742278e-08, 1, 1.1924881e-08, 0, 0, 0)
+pixel_size = 0.07
+font = ExtResource("2_170dk")
+font_size = 80
+script = ExtResource("3_cwqeq")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=191437011]
+transform = Transform3D(-0.36636272, -0.77741414, 0.5112785, -7.304214e-08, 0.5494829, 0.835505, -0.9304721, 0.30609787, -0.2013101, 18.382877, 19.407764, -31.161613)
+script = ExtResource("5_2qvp8")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=946697779]
+transform = Transform3D(1, 0, 0, 0, -0.9573276, 0.28900492, 0, -0.28900492, -0.9573276, 0, 19.579227, -34.96364)
+
+[node name="Plug" type="Node3D" parent="." unique_id=1626115733 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3709164, 4.4827957, -30.038595)
+script = ExtResource("5_g0d6c")
+camera = NodePath("../Camera3D")
+drag_sensitivity = 0.1
+
+[node name="Plug" type="MeshInstance3D" parent="Plug" unique_id=1418336544]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("5_3ipfy")
+
+[node name="PlugArea" type="Area3D" parent="Plug" unique_id=129287303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0706139, 0.5083389, 0)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plug/PlugArea" unique_id=729779268]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.747962, 0.29134178)
+shape = SubResource("BoxShape3D_g0d6c")
+
+[node name="Socket" type="Area3D" parent="." unique_id=1012101197 node_paths=PackedStringArray("plug", "connect_point", "camera", "camera_target", "camera_look_at_node")]
+collision_mask = 2
+script = ExtResource("7_f5i44")
+plug = NodePath("../Plug")
+connect_point = NodePath("ConnectPoint")
+camera = NodePath("../Camera3D")
+camera_target = NodePath("../AftPlug")
+camera_look_at_node = NodePath("../LookAtBomb")
+snap_duration = 0.5
+particle_scale = 20.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Socket" unique_id=2116334333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.764284, 4.677678, -15.086711)
+shape = SubResource("BoxShape3D_h5w1j")
+
+[node name="ConnectPoint" type="Marker3D" parent="Socket" unique_id=885615605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4.735, -14.967)
+
+[node name="Anchor" type="Node3D" parent="." unique_id=4341295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7213807, 4.3172674, -20.377373)
+
+[node name="Cable" type="Node3D" parent="." unique_id=844239810 node_paths=PackedStringArray("anchor_node", "plug_node")]
+script = ExtResource("8_n0g3p")
+anchor_node = NodePath("../Anchor")
+plug_node = NodePath("../Plug")
+cable_radius = 0.4
+gravity = 9.81
+slack = 1.0
+
+[node name="AftPlug" type="Marker3D" parent="." unique_id=118821528]
+transform = Transform3D(-0.36636272, -0.77741414, 0.5112785, -7.304214e-08, 0.5494829, 0.835505, -0.9304721, 0.30609787, -0.2013101, 1.2560081, 16.11913, -31.161613)
+
+[node name="LookAtBomb" type="Marker3D" parent="." unique_id=924658487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43145752, 8.074776, -24.269646)
+
+[node name="KeypadViewport" type="SubViewport" parent="." unique_id=1395056535]
+transparent_bg = true
+
+[node name="KeypadUI" parent="KeypadViewport" unique_id=2018205227 instance=ExtResource("10_8hd61")]
+
+[node name="KeypadScreen" type="Node3D" parent="." unique_id=1290749070 node_paths=PackedStringArray("viewport", "mesh_instance")]
+transform = Transform3D(1, 0, 0, 0, 0.86819136, -0.49622953, 0, 0.49622953, 0.86819136, 0, 5.957034, -21.012764)
+script = ExtResource("11_hbe7s")
+viewport = NodePath("../KeypadViewport")
+mesh_instance = NodePath("KeypadQuad")
+
+[node name="KeypadQuad" type="MeshInstance3D" parent="KeypadScreen" unique_id=579281316]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.6606445, -1.4345832, 1.4037876)
+mesh = SubResource("QuadMesh_h5w1j")
+surface_material_override/0 = SubResource("StandardMaterial3D_w41gr")
+
+[node name="KeypadArea" type="Area3D" parent="KeypadScreen" unique_id=772999694]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeypadScreen/KeypadArea" unique_id=1389854894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.661, -1.435, 1.404)
+shape = SubResource("BoxShape3D_rvsad")
+
+[node name="CoverHinge" type="Node3D" parent="KeypadScreen" unique_id=1978215949]
+transform = Transform3D(1, 0, 0, 0, 0.9999905, -0.004348308, 0, 0.004348308, 0.9999905, -1.1562524, 1.7059455, 1.562664)
+script = ExtResource("12_ebfx1")
+
+[node name="Tinker" type="MeshInstance3D" parent="KeypadScreen/CoverHinge" unique_id=1058570892]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.3711395e-08, 0, 0, -8.742278e-08, -1, -3, -4.4028716, -0.16761398)
+mesh = ExtResource("12_g1ltr")
+surface_material_override/0 = SubResource("StandardMaterial3D_ebfx1")
+
+[node name="SwitchGame" parent="." unique_id=950112707 instance=ExtResource("14_bsue6")]
+transform = Transform3D(0.029998677, 0, 0.00028172092, 0, 0.03, 0, -0.00028172092, 0, 0.029998677, -0.7774248, 1.1671448, -9.228491)
+
+[node name="SwitchMarker" type="Marker3D" parent="." unique_id=1102867430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.904266, 5.363982)
+
+[node name="SwitchLook" type="Marker3D" parent="." unique_id=1171390035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.252333, -0.7015171)

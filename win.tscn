@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://hgblqipthobd"]
+
+[ext_resource type="Script" uid="uid://p3s6m8vnvakt" path="res://win_scene.gd" id="1_hgi8f"]
+[ext_resource type="PackedScene" uid="uid://b55rjlrmwj3kn" path="res://assets/3d/actor/motion-dummy-male-643082.fbx" id="2_tmki8"]
+
+[node name="Node3D" type="Node3D" unique_id=770966430]
+script = ExtResource("1_hgi8f")
+
+[node name="actor" parent="." unique_id=1349351478 instance=ExtResource("2_tmki8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021137357, -1.1920929e-07, -0.12945914)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1402886333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021137357, 1.4168187, 2.2470765)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2126503565]
+transform = Transform3D(1, 0, 0, 0, 0.92829156, 0.37185317, 0, -0.37185317, 0.92829156, 0, 2.696741, 1.9560137)
